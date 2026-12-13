@@ -36,6 +36,10 @@ sessão (`wh_message`, `wh_connect`, `wh_status`, `wh_qrcode`) apontam todos par
 *Actions → Deploy MyZap to GKE → Run workflow.* Ele **publica a imagem e aplica o manifest, mas
 não troca o pod** — marque `reiniciar_pod` só quando aceitar derrubar as sessões conectadas.
 
+O workflow também anota o StatefulSet com `cron-panel/repo` (URL do repositório onde ele roda, via `github.repository`),
+que o painel de operação da JZ Tech (crons.jztech.com.br/empresas) lê para mostrar de qual repositório vem o motor. É só metadata:
+não reinicia pod, e a falha em anotar nunca derruba o deploy.
+
 Para subir uma imagem já publicada, no momento que você escolher:
 
 ```bash

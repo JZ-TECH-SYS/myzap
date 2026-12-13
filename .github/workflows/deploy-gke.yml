@@ -107,6 +107,9 @@ jobs:
           sed -e "s|__REGISTRY__|${REGISTRY}|g" -e "s|__TAG__|${IMAGE_TAG}|g" k8s/myzap.yaml | kubectl apply -f -
           kubectl apply -f k8s/reinicio-diario.yaml
 
+      - name: Nome do GitHub no painel de operação
+        run: kubectl -n "$NS" annotate statefulset myzap cron-panel/repo=https://github.com/${{ github.repository }} --overwrite || echo "::warning::não anotei cron-panel/repo"
+
       - name: Trocar a imagem do pod (só se pedirem)
         if: ${{ inputs.reiniciar_pod }}
         run: |
