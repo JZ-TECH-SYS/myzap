@@ -1,5 +1,10 @@
 # Deploy no GKE, parear número e recuperar sessão
 
+> **Desativado em 13/12/2026.** O MyZap não roda mais no GKE da JZ Tech: os números foram para o
+> wuzapi em 18/10/2026 e, em 13/12, saíram o pool `myzap-pool` (`jztech-infra`, PR #63), o namespace
+> `myzap` e os discos. Registro: `jztech-infra` → `docs/operacao/desligamento-myzap-2026-12-13.md`.
+> O guia abaixo fica só como referência, caso um dia ele precise voltar.
+
 > **Guia.** Como este motor roda na infra da JZ Tech, servindo o canal não-oficial do
 > **JZ TECH ZAP**. Escrito em 17/09/2026, quando o MyZap substituiu o wuzapi.
 > Estudo que originou a decisão (por que a troca, o que o MyZap não faz, o plano):
