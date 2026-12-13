@@ -50,6 +50,8 @@ kind: CronJob
 metadata:
   name: myzap-reinicio-diario
   namespace: myzap
+  annotations:
+    cron-panel/repo: "https://github.com/JZ-TECH-SYS/myzap"
 spec:
   schedule: "0 4 * * *"
   # Suspenso desde 19/10/2026 junto com a reserva fria (myzap.yaml, replicas: 0). Volta junto.
